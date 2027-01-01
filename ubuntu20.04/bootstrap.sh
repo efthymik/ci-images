@@ -9,7 +9,7 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y --no-install-recommends \
     ca-certificates wget git software-properties-common gnupg \
-    build-essential ninja-build pkg-config
+    build-essential ninja-build pkg-config python3 python-is-python3
 
 add-apt-repository -y universe
 add-apt-repository -y ppa:ubuntu-toolchain-r/test
@@ -23,7 +23,8 @@ apt-get install -y --no-install-recommends \
     libxcb1-dev libxcb-keysyms1-dev libcairo2-dev zlib1g-dev zip \
     libgtk-3-dev libwebkit2gtk-4.0-dev \
     libglu1-mesa-dev mesa-common-dev \
-    xvfb xauth fonts-dejavu-core \
+    libpipewire-0.3-dev libpulse-dev \
+    xvfb xauth fonts-dejavu-core fonts-inter \
     gcc-11 g++-11
 
 rm -rf /var/lib/apt/lists/*

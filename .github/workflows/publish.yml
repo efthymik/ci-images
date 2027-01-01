@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-name: Publish CI images
+name: Publish Ubuntu 20.04 CI image
 
 on:
   workflow_dispatch:
@@ -12,25 +12,11 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - tag: ubuntu20.04
-            image: ubuntu20.04-ci
-            dockerfile: ubuntu20.04/Dockerfile
-            compiler: gcc-11
-            pkg_packages: alsa freetype2 x11 webkit2gtk-4.0 xcb-keysyms cairo
-          - tag: ubuntu24.04
-            image: ubuntu24.04-ci
-            dockerfile: ubuntu24.04/Dockerfile
-            compiler: g++
-            pkg_packages: cairo cairo-xlib x11
     steps:
       - uses: actions/checkout@v7
 
       - name: Compute lowercase image name
-        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/${{ matrix.image }}" >> "$GITHUB_ENV"
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/ubuntu20.04-ci" >> "$GITHUB_ENV"
 
       - uses: docker/setup-buildx-action@v3
 
@@ -44,25 +30,28 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: ${{ matrix.dockerfile }}
+          file: ubuntu20.04/Dockerfile
           load: true
           tags: |
-            ${{ env.IMAGE }}:${{ matrix.tag }}
-            ${{ env.IMAGE }}:${{ matrix.tag }}-${{ github.sha }}
-          cache-from: type=gha,scope=${{ matrix.tag }}
-          cache-to: type=gha,mode=max,scope=${{ matrix.tag }}
+            ${{ env.IMAGE }}:ubuntu20.04
+            ${{ env.IMAGE }}:ubuntu20.04-${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
       - name: Smoke test image
         run: |
-          docker run --rm "${{ env.IMAGE }}:${{ matrix.tag }}" bash -euxc '
-            ${{ matrix.compiler }} --version | head -1
+          docker run --rm "${{ env.IMAGE }}:ubuntu20.04" bash -euxc '
+            gcc-11 --version | head -1
+            g++-11 --version | head -1
             cmake --version | head -1
             ninja --version
+            python3 --version
             command -v Xvfb
-            pkg-config --exists ${{ matrix.pkg_packages }}
+            pkg-config --exists alsa freetype2 x11 webkit2gtk-4.0 xcb-keysyms cairo
+            pkg-config --exists libpipewire-0.3 libpulse
           '
 
       - name: Push image
         run: |
-          docker push "${{ env.IMAGE }}:${{ matrix.tag }}"
-          docker push "${{ env.IMAGE }}:${{ matrix.tag }}-${GITHUB_SHA}"
+          docker push "${{ env.IMAGE }}:ubuntu20.04"
+          docker push "${{ env.IMAGE }}:ubuntu20.04-${GITHUB_SHA}"
