@@ -2,13 +2,6 @@
 name: Publish Ubuntu 20.04 CI image
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'ubuntu20.04/**'
-      - '.github/workflows/publish.yml'
-  schedule:
-    - cron: '0 4 1 * *'
   workflow_dispatch:
 
 permissions:

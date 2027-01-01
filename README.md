@@ -14,9 +14,9 @@ Tags:
 - `ubuntu20.04` — floating latest build.
 - `ubuntu20.04-<commit-sha>` — immutable build for a specific publish commit.
 
-The image is published by `.github/workflows/publish.yml` on changes, monthly
-schedule, and manual dispatch. The GHCR package must be set to **public**
-visibility once after the first successful publish.
+The image is published manually from `.github/workflows/publish.yml` via
+`workflow_dispatch`. The GHCR package must be set to **public** visibility once
+after the first successful publish.
 
 ## Use from an origin repository
 
