@@ -7,7 +7,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     CC=gcc-11 \
     CXX=g++-11
 
-ARG CMAKE_VERSION=3.25.0
+ARG CMAKE_VERSION=3.31.6
 
 COPY ubuntu20.04/bootstrap.sh /tmp/bootstrap.sh
 RUN chmod +x /tmp/bootstrap.sh \

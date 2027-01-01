@@ -29,7 +29,7 @@ apt-get install -y --no-install-recommends \
 
 rm -rf /var/lib/apt/lists/*
 
-CMAKE_VERSION="${CMAKE_VERSION:-3.25.0}"
+CMAKE_VERSION="${CMAKE_VERSION:-3.31.6}"
 CMAKE_URL="https://github.com/Kitware/CMake/releases/download/v${CMAKE_VERSION}"
 CMAKE_TARBALL="cmake-${CMAKE_VERSION}-linux-x86_64.tar.gz"
 
