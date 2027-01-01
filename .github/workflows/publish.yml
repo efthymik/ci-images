@@ -48,7 +48,7 @@ jobs:
             python3 --version
             command -v Xvfb
             pkg-config --exists alsa freetype2 x11 webkit2gtk-4.0 xcb-keysyms cairo
-            pkg-config --exists libpipewire-0.3 libpulse
+            pkg-config --exists libpulse
           '
 
       - name: Push image

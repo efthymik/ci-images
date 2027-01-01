@@ -23,7 +23,7 @@ apt-get install -y --no-install-recommends \
     libxcb1-dev libxcb-keysyms1-dev libcairo2-dev zlib1g-dev zip \
     libgtk-3-dev libwebkit2gtk-4.0-dev \
     libglu1-mesa-dev mesa-common-dev \
-    libpipewire-0.3-dev libpulse-dev \
+    libpulse-dev \
     xvfb xauth fonts-dejavu-core fonts-inter \
     gcc-11 g++-11
 

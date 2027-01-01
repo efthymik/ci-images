@@ -7,7 +7,7 @@ Shared GitHub Container Registry build images for backwards-compatible Linux CI.
 ### `ghcr.io/efthymik/ubuntu20.04-ci`
 
 Ubuntu 20.04 build environment containing the common native/audio/JUCE/xcb/cairo/
-PipeWire/Pulse build dependencies, GCC 11 (`gcc-11`/`g++-11`), CMake 3.25.0,
+Pulse build dependencies, GCC 11 (`gcc-11`/`g++-11`), CMake 3.25.0,
 Ninja, Python 3, Xvfb, and fonts.
 
 Tags:
