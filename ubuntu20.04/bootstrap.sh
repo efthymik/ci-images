@@ -33,12 +33,12 @@ CMAKE_TARBALL="cmake-${CMAKE_VERSION}-linux-x86_64.tar.gz"
 
 cd /tmp
 wget -q "${CMAKE_URL}/cmake-${CMAKE_VERSION}-SHA-256.txt" -O cmake-sha256.txt
-wget -q "${CMAKE_URL}/${CMAKE_TARBALL}" -O cmake.tar.gz
+wget -q "${CMAKE_URL}/${CMAKE_TARBALL}" -O "${CMAKE_TARBALL}"
 grep -F " ${CMAKE_TARBALL}" cmake-sha256.txt | sha256sum -c -
 
-tar -xzf cmake.tar.gz -C /opt
+tar -xzf "${CMAKE_TARBALL}" -C /opt
 ln -s "/opt/cmake-${CMAKE_VERSION}-linux-x86_64" /opt/cmake
 ln -s /opt/cmake/bin/cmake /usr/local/bin/cmake
 ln -s /opt/cmake/bin/ctest /usr/local/bin/ctest
 ln -s /opt/cmake/bin/cpack /usr/local/bin/cpack
-rm -f cmake-sha256.txt cmake.tar.gz
+rm -f cmake-sha256.txt "${CMAKE_TARBALL}"
