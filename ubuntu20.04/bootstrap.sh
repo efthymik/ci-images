@@ -20,6 +20,7 @@ apt-get install -y --no-install-recommends \
     libfreetype6-dev libfontconfig1-dev \
     libx11-dev libxcomposite-dev libxcursor-dev libxext-dev \
     libxinerama-dev libxrandr-dev libxrender-dev \
+    libxcb1-dev libxcb-keysyms1-dev libcairo2-dev zlib1g-dev zip \
     libgtk-3-dev libwebkit2gtk-4.0-dev \
     libglu1-mesa-dev mesa-common-dev \
     xvfb xauth fonts-dejavu-core \
